@@ -1,11 +1,12 @@
 import axios from 'axios'
 
+const API_BASE = import.meta.env.VITE_API_URL || '/api'
 const TOKEN_KEY = 'ovs_access_token'
 const REFRESH_KEY = 'ovs_refresh_token'
 const SESSION_KEY = 'ovs_current_user'
 
 const apiClient = axios.create({
-  baseURL: '/api',
+  baseURL: API_BASE,
 })
 
 apiClient.interceptors.request.use((config) => {
@@ -38,7 +39,7 @@ apiClient.interceptors.response.use(
       try {
         if (!refreshPromise) {
           refreshPromise = axios
-            .post('/api/auth/refresh/', { refresh: refreshToken })
+            .post(`${API_BASE}/auth/refresh/`, { refresh: refreshToken })
             .then((res) => {
               const newAccess = res.data?.access
               if (newAccess) {
